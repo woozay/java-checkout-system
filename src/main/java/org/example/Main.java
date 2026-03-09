@@ -1,6 +1,9 @@
 package org.example;
 
 import java.util.Arrays;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) {
@@ -15,20 +18,31 @@ public class Main {
 
         String[] fruits = args[0].split(",");
 
-        double total = Arrays.stream(fruits)
-                .map(String::trim)
-                .mapToDouble(Main::priceOf)
-                .sum();
+        long apples = 0;
+        long oranges = 0;
+
+        for (String raw : fruits) {
+            String item = raw.trim().toLowerCase();
+            switch (item) {
+                case "apple" -> apples++;
+                case "orange" -> oranges++;
+                default -> throw new IllegalArgumentException("Unknown item: " + raw.trim());
+            }
+        }
+
+        double total = appleCost(apples) + orangeCost(oranges);
 
         return "£%.2f".formatted(total);
     }
 
 
-    private static double priceOf(String item) {
-        return switch (item.toLowerCase()) {
-            case "apple" -> 0.60;
-            case "orange" -> 0.25;
-            default -> throw new IllegalArgumentException("Unknown item: " + item);
-        };
+    private static double appleCost(long count) {
+        long payable = count / 2 + count % 2; // BOGOF
+        return payable * 0.60;
+    }
+
+    private static double orangeCost(long count) {
+        long payable = (count / 3) * 2 + (count % 3); // 3 for 2
+        return payable * 0.25;
     }
 }

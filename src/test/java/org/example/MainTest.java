@@ -11,7 +11,7 @@ class MainTest {
 
         String total = Main.checkout(items);
 
-        assertEquals("£2.05", total);
+        assertEquals("£1.45", total);
     }
 
     @Test
@@ -20,12 +20,12 @@ class MainTest {
 
         String total = Main.checkout(items);
 
-        assertEquals("£1.45", total);
+        assertEquals("£0.85", total);
     }
 
     @Test
-    void shouldCalculateOnlyApples() {
-        String[] items = {"Apple, Apple"};
+    void shouldCalculateOnlyApplesBOGOF() {
+        String[] items = {"Apple, Apple, Apple, Apple"};
 
         String total = Main.checkout(items);
 
@@ -33,8 +33,8 @@ class MainTest {
     }
 
     @Test
-    void shouldCalculateOnlyOranges() {
-        String[] items = {"Orange, Orange"};
+    void shouldCalculateOnlyOranges3For2() {
+        String[] items = {"Orange, Orange, Orange"};
 
         String total = Main.checkout(items);
 
